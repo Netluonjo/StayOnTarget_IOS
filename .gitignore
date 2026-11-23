@@ -1,0 +1,8 @@
+# Xcode
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.ipa
+*.dSYM
+.swiftpm/

@@ -1,0 +1,301 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C10100012C9F000100000001 /* StayOnTarget1138App.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200012C9F000100000001 /* StayOnTarget1138App.swift */; };
+		C10100022C9F000100000001 /* TargetingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200022C9F000100000001 /* TargetingModels.swift */; };
+		C10100032C9F000100000001 /* RetroAudioAndMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200032C9F000100000001 /* RetroAudioAndMotion.swift */; };
+		C10100042C9F000100000001 /* VectorDisplaysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200042C9F000100000001 /* VectorDisplaysView.swift */; };
+		C10100052C9F000100000001 /* ConsoleComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200052C9F000100000001 /* ConsoleComponents.swift */; };
+		C10100062C9F000100000001 /* MainConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10200062C9F000100000001 /* MainConsoleView.swift */; };
+		C10100072C9F000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C10200072C9F000100000001 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C10000012C9F000100000001 /* StayOnTarget1138.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StayOnTarget1138.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10200012C9F000100000001 /* StayOnTarget1138App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StayOnTarget1138App.swift; sourceTree = "<group>"; };
+		C10200022C9F000100000001 /* TargetingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetingModels.swift; sourceTree = "<group>"; };
+		C10200032C9F000100000001 /* RetroAudioAndMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetroAudioAndMotion.swift; sourceTree = "<group>"; };
+		C10200042C9F000100000001 /* VectorDisplaysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VectorDisplaysView.swift; sourceTree = "<group>"; };
+		C10200052C9F000100000001 /* ConsoleComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleComponents.swift; sourceTree = "<group>"; };
+		C10200062C9F000100000001 /* MainConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainConsoleView.swift; sourceTree = "<group>"; };
+		C10200072C9F000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C10200082C9F000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10400012C9F000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C10500012C9F000100000001 = {
+			isa = PBXGroup;
+			children = (
+				C10500022C9F000100000001 /* StayOnTarget1138 */,
+				C10500092C9F000100000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C10500022C9F000100000001 /* StayOnTarget1138 */ = {
+			isa = PBXGroup;
+			children = (
+				C10200012C9F000100000001 /* StayOnTarget1138App.swift */,
+				C10200082C9F000100000001 /* Info.plist */,
+				C10200072C9F000100000001 /* Assets.xcassets */,
+				C10500032C9F000100000001 /* Models */,
+				C10500042C9F000100000001 /* Services */,
+				C10500052C9F000100000001 /* Views */,
+			);
+			path = StayOnTarget1138;
+			sourceTree = "<group>";
+		};
+		C10500032C9F000100000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C10200022C9F000100000001 /* TargetingModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C10500042C9F000100000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C10200032C9F000100000001 /* RetroAudioAndMotion.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C10500052C9F000100000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C10500062C9F000100000001 /* Displays */,
+				C10500072C9F000100000001 /* Console */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C10500062C9F000100000001 /* Displays */ = {
+			isa = PBXGroup;
+			children = (
+				C10200042C9F000100000001 /* VectorDisplaysView.swift */,
+			);
+			path = Displays;
+			sourceTree = "<group>";
+		};
+		C10500072C9F000100000001 /* Console */ = {
+			isa = PBXGroup;
+			children = (
+				C10200052C9F000100000001 /* ConsoleComponents.swift */,
+				C10200062C9F000100000001 /* MainConsoleView.swift */,
+			);
+			path = Console;
+			sourceTree = "<group>";
+		};
+		C10500092C9F000100000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C10000012C9F000100000001 /* StayOnTarget1138.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C10600012C9F000100000001 /* StayOnTarget1138 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10700012C9F000100000001 /* Build configuration list for PBXNativeTarget "StayOnTarget1138" */;
+			buildPhases = (
+				C10800012C9F000100000001 /* Sources */,
+				C10400012C9F000100000001 /* Frameworks */,
+				C10900012C9F000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StayOnTarget1138;
+			productName = StayOnTarget1138;
+			productReference = C10000012C9F000100000001 /* StayOnTarget1138.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C10A00012C9F000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					C10600012C9F000100000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = C10700022C9F000100000001 /* Build configuration list for PBXProject "StayOnTarget1138" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C10500012C9F000100000001;
+			productRefGroup = C10500092C9F000100000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C10600012C9F000100000001 /* StayOnTarget1138 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C10900012C9F000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10100072C9F000100000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C10800012C9F000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10100012C9F000100000001 /* StayOnTarget1138App.swift in Sources */,
+				C10100022C9F000100000001 /* TargetingModels.swift in Sources */,
+				C10100032C9F000100000001 /* RetroAudioAndMotion.swift in Sources */,
+				C10100042C9F000100000001 /* VectorDisplaysView.swift in Sources */,
+				C10100052C9F000100000001 /* ConsoleComponents.swift in Sources */,
+				C10100062C9F000100000001 /* MainConsoleView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C10B00012C9F000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C10B00022C9F000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C10B00032C9F000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StayOnTarget1138/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Stay On Target 1138";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.retro.stayontarget1138.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C10B00042C9F000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StayOnTarget1138/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Stay On Target 1138";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.retro.stayontarget1138.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C10700012C9F000100000001 /* Build configuration list for PBXNativeTarget "StayOnTarget1138" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C10B00032C9F000100000001 /* Debug */,
+				C10B00042C9F000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10700022C9F000100000001 /* Build configuration list for PBXProject "StayOnTarget1138" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C10B00012C9F000100000001 /* Debug */,
+				C10B00022C9F000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C10A00012C9F000100000001 /* Project object */;
+}
