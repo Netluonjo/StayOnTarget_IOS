@@ -1,0 +1,59 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Build iOS IPA (Sideloadly)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+
+      - name: Build Release .app (unsigned)
+        run: |
+          xcodebuild build \
+            -project StayOnTarget1138.xcodeproj \
+            -target StayOnTarget1138 \
+            -configuration Release \
+            -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Products" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: Package .ipa for Sideloadly
+        run: |
+          APP_PATH="build/Products/StayOnTarget1138.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: $APP_PATH not found"
+            exit 1
+          fi
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          (cd build/ipa && zip -r -y ../../StayOnTarget1138-unsigned.ipa Payload)
+          ls -lh StayOnTarget1138-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StayOnTarget1138-unsigned-ipa
+          path: StayOnTarget1138-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
