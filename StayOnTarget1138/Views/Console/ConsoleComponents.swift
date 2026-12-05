@@ -41,60 +41,69 @@ struct DigitalLedClockView: View {
     let palette: ColorPalette
     let onDateTapped: () -> Void
 
-    @State private var now = Date()
     @State private var is24Hour = true
-    let timer = Timer.publish(every: 1.0, on: .main, in: .common).autoconnect()
 
-    private var timeString: String {
+    private static let formatter24: DateFormatter = {
         let df = DateFormatter()
-        df.dateFormat = is24Hour ? "HH:mm:ss" : "hh:mm:ss a"
-        return df.string(from: now)
-    }
+        df.dateFormat = "HH:mm:ss"
+        return df
+    }()
 
-    private var dateString: String {
+    private static let formatter12: DateFormatter = {
+        let df = DateFormatter()
+        df.dateFormat = "hh:mm:ss a"
+        return df
+    }()
+
+    private static let dateFormatter: DateFormatter = {
         let df = DateFormatter()
         df.dateFormat = "MM dd yy"
-        return df.string(from: now)
-    }
+        return df
+    }()
 
     var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("CHRONOMETER (\(is24Hour ? "24H" : "12H"))")
-                    .font(.system(size: 9, weight: .bold, design: .monospaced))
-                    .foregroundColor(palette.primary.opacity(0.65))
-                Text(timeString)
-                    .font(.system(size: 28, weight: .black, design: .monospaced))
-                    .foregroundColor(palette.primary)
-                    .shadow(color: palette.glow, radius: 8)
-            }
-            .onTapGesture {
-                is24Hour.toggle()
-                RetroAudioSynthesizer.shared.playBeep(freq: 1040)
-            }
+        TimelineView(.periodic(from: .now, by: 1.0)) { context in
+            let now = context.date
+            let timeString = (is24Hour ? Self.formatter24 : Self.formatter12).string(from: now)
+            let dateString = Self.dateFormatter.string(from: now)
 
-            Spacer()
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("CHRONOMETER (\(is24Hour ? "24H" : "12H"))")
+                        .font(.system(size: 9, weight: .bold, design: .monospaced))
+                        .foregroundColor(palette.primary.opacity(0.65))
+                    Text(timeString)
+                        .font(.system(size: 28, weight: .black, design: .monospaced))
+                        .foregroundColor(palette.primary)
+                        .shadow(color: palette.glow, radius: 8)
+                }
+                .onTapGesture {
+                    is24Hour.toggle()
+                    RetroAudioSynthesizer.shared.playBeep(freq: 1040)
+                }
 
-            VStack(alignment: .trailing, spacing: 2) {
-                Text("MISSION DATE ▸")
-                    .font(.system(size: 9, weight: .bold, design: .monospaced))
-                    .foregroundColor(palette.secondary.opacity(0.8))
-                Text(dateString)
-                    .font(.system(size: 18, weight: .heavy, design: .monospaced))
-                    .foregroundColor(palette.secondary)
+                Spacer()
+
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("MISSION DATE ▸")
+                        .font(.system(size: 9, weight: .bold, design: .monospaced))
+                        .foregroundColor(palette.secondary.opacity(0.8))
+                    Text(dateString)
+                        .font(.system(size: 18, weight: .heavy, design: .monospaced))
+                        .foregroundColor(palette.secondary)
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(RoundedRectangle(cornerRadius: 10).stroke(palette.primary.opacity(0.45), lineWidth: 1))
+                .onTapGesture {
+                    RetroAudioSynthesizer.shared.playBeep(freq: 780)
+                    onDateTapped()
+                }
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(RoundedRectangle(cornerRadius: 10).stroke(palette.primary.opacity(0.45), lineWidth: 1))
-            .onTapGesture {
-                RetroAudioSynthesizer.shared.playBeep(freq: 780)
-                onDateTapped()
-            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 14).fill(palette.crtBezel))
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .background(RoundedRectangle(cornerRadius: 14).fill(palette.crtBezel))
-        .onReceive(timer) { now = $0 }
     }
 }
 
@@ -103,6 +112,7 @@ struct DigitalCrownKnobView: View {
     let palette: ColorPalette
     let onRotateStep: (Int) -> Void
 
+    @ObservedObject private var audio = RetroAudioSynthesizer.shared
     @State private var dialAngle: Double = 0
     @State private var accumulatedDrag: CGFloat = 0
 
@@ -146,7 +156,7 @@ struct DigitalCrownKnobView: View {
                 Text("DIGITAL CROWN")
                     .font(.system(size: 9, weight: .bold, design: .monospaced))
                     .foregroundColor(palette.primary.opacity(0.7))
-                Text(RetroAudioSynthesizer.shared.lastCallout)
+                Text(audio.lastCallout)
                     .font(.system(size: 11, weight: .heavy, design: .monospaced))
                     .foregroundColor(palette.secondary)
                     .lineLimit(1)
@@ -216,8 +226,11 @@ struct MissionBriefingView: View {
                     .offset(y: crawlOffset)
                 }
                 .onAppear {
-                    withAnimation(.easeOut(duration: 2.2)) {
-                        crawlOffset = 0
+                    crawlOffset = 220
+                    DispatchQueue.main.async {
+                        withAnimation(.easeOut(duration: 2.2)) {
+                            crawlOffset = 0
+                        }
                     }
                 }
             }

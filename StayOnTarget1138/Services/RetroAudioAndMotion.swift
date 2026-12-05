@@ -42,7 +42,8 @@ final class RetroAudioSynthesizer: ObservableObject {
 
     private func synthesize(duration: Double, volume: Float = 0.28, sampleAt: (Double) -> Double) {
         guard !isMuted else { return }
-        if !running {
+        if !engine.isRunning {
+            try? AVAudioSession.sharedInstance().setActive(true)
             try? engine.start()
             player.play()
             running = engine.isRunning
